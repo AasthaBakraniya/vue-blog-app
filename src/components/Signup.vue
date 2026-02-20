@@ -9,51 +9,28 @@
             <form @submit.prevent="handleSubmit" novalidate class="mt-5">
               <div class="mb-3">
                 <label for="username" class="form-label">Username</label>
-                <input
-                  type="text"
-                  id="username"
-                  :class="['form-control', errors.username && 'is-invalid']"
-                  v-model="form.username"
-                  placeholder="Enter Your Username"
-                />
-                <small
-                  v-if="errors.username"
-                  class="text-danger text-center d-block mt-2"
-                >
+                <input type="text" id="username" :class="['form-control', errors.username && 'is-invalid']"
+                  v-model="form.username" placeholder="Enter Your Username" />
+                <small v-if="errors.username" class="text-danger text-center d-block mt-2">
                   {{ errors.username }}
                 </small>
               </div>
 
               <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  :class="['form-control', errors.email && 'is-invalid']"
-                  v-model="form.email"
-                  placeholder="Enter Your Email"
-                />
-                <small
-                  v-if="errors.email"
-                  class="text-danger text-center d-block mt-2"
-                >
+                <input id="email" type="email" :class="['form-control', errors.email && 'is-invalid']"
+                  v-model="form.email" placeholder="Enter Your Email" />
+                <small v-if="errors.email" class="text-danger text-center d-block mt-2">
                   {{ errors.email }}
                 </small>
               </div>
 
               <div class="mb-3 position-relative">
                 <label for="password" class="form-label">Password</label>
-                <input
-                  :type="showPassword ? 'text' : 'password'"
-                  id="password"
-                  :class="['form-control', errors.password && 'is-invalid']"
-                  v-model="form.password"
-                  placeholder="Enter Your Password"
-                />
-                <span
-                  class="password-toggle"
-                  @click="showPassword = !showPassword"
-                >
+                <input :type="showPassword ? 'text' : 'password'" id="password"
+                  :class="['form-control', errors.password && 'is-invalid']" v-model="form.password"
+                  placeholder="Enter Your Password" />
+                <span class="password-toggle" @click="showPassword = !showPassword">
                   <template v-if="showPassword">
                     <i class="bi bi-eye-fill"></i>
                   </template>
@@ -61,17 +38,15 @@
                     <i class="bi bi-eye-slash-fill"></i>
                   </template>
                 </span>
-                <small
-                  v-if="errors.password"
-                  class="text-danger text-center d-block mt-2"
-                >
+                <small v-if="errors.password" class="text-danger text-center d-block mt-2">
                   {{ errors.password }}
                 </small>
               </div>
 
-              <button type="submit" class="btn signup-btn w-100 mt-3">
-                Sign Up
+              <button type="submit" class="signup-btn w-100 mt-3" :disabled="loading">
+                {{ loading ? "Signing up..." : "Sign Up" }}
               </button>
+
 
               <p class="mt-4 text-center">
                 Do you already have an account?
@@ -98,6 +73,8 @@ import { reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import axios from "axios";
 
+const loading = ref(false);
+
 const router = useRouter();
 
 const form = reactive({
@@ -119,6 +96,8 @@ const showPassword = ref(false);
 const passwordRegex = /^[A-Za-z\d@$!%*?&]{8,}$/;
 
 function handleSubmit() {
+  if (loading.value) return;
+
   formError.value = "";
   success.value = false;
 
@@ -142,15 +121,11 @@ function handleSubmit() {
   if (!form.password) {
     errors.password = "Password is required";
     hasError = true;
-  } else if (!passwordRegex.test(form.password)) {
-    errors.password = "Password must be at least 8 characters";
-    hasError = true;
   }
 
-  if (hasError) {
-    formError.value = "Signup error. Please fix the errors below.";
-    return;
-  }
+  if (hasError) return;
+
+  loading.value = true;
 
   axios
     .post(`${import.meta.env.VITE_API_URL}/register`, {
@@ -158,22 +133,35 @@ function handleSubmit() {
       email: form.email,
       password: form.password,
     })
-    .then(() => {
+    .then((response) => {
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
       success.value = true;
-      Object.assign(form, { username: "", email: "", password: "" });
-      setTimeout(() => router.push("/"), 1000);
+
+      Object.assign(form, {
+        username: "",
+        email: "",
+        password: "",
+      });
+
+      router.push("/");
     })
     .catch((error) => {
-      if (error.response && error.response.data.errors) {
+      if (error.response?.data?.errors) {
         const backendErrors = error.response.data.errors;
         if (backendErrors.username) errors.username = backendErrors.username[0];
         if (backendErrors.email) errors.email = backendErrors.email[0];
         if (backendErrors.password) errors.password = backendErrors.password[0];
       } else {
+        console.log(error);
         formError.value = "Something went wrong. Please try again.";
       }
+    })
+    .finally(() => {
+      loading.value = false;
     });
 }
+
 </script>
 
 <style src="@/assets/auth.css"></style>

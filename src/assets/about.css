@@ -1,0 +1,121 @@
+* {
+  font-family: "Quicksand", sans-serif;
+}
+
+.about-hero {
+  background: #2f3e46;
+  color: #f5f5f0;
+  padding-top: 200px;
+  min-height: 80vh;
+}
+
+.about-hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about-hero p {
+  font-size: 20px;
+  color: #f5f5f0;
+}
+
+.about-who {
+  background: #f5f5f0;
+  color: #2f3e46;
+  padding: 100px 20px;
+}
+
+.about-who h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.about-who p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-mission {
+  background: #2f3e46;
+  padding: 100px;
+  transition: transform 0.3s ease;
+}
+
+.mission-card {
+  background: #f5f5f0;
+  color: #2f3e46;
+  border-radius: 15px;
+  padding: 40px 120px;
+  transition: transform 0.3s ease;
+}
+
+.about-mission .mission-card:hover {
+  transform: translateY(-10px);
+}
+
+.about-mission h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.about-mission p {
+  font-size: 16px;
+  color: #2f3e46;
+}
+
+.about-team {
+  transition: transform 0.3s ease;
+  background: #f5f5f0;
+  padding: 100px;
+}
+
+.about-team p {
+  color: #2f3e46;
+}
+
+.team-member {
+  transition: transform 0.3s ease;
+  background: #2f3e46;
+}
+
+.about-team .team-member:hover {
+  transform: translateY(-10px);
+}
+
+.about-team h4 {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #f5f5f0;
+}
+
+.team-member p {
+  color: #f5f5f0;
+}
+
+.about-cta {
+  background: #2f3e46;
+  color: #f5f5f0;
+  padding: 100px;
+}
+
+.about-cta p {
+  color: #f5f5f0;
+  padding-top: 25px;
+}
+
+.about-cta .btn-primary {
+  background: #f5f5f0;
+  color: #2f3e46;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid gray;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.about-cta .btn-primary:hover {
+  background: #cacaca;
+}

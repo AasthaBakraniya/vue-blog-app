@@ -115,4 +115,4 @@
 
 <script setup></script>
 
-<style src="@/assets/app.css"></style>
+<style src="@/assets/footer.css"></style>

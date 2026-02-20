@@ -10,7 +10,7 @@ import UpdatePassword from "../components/UpdatePassword.vue";
 import Dashboard from "../components/Dashboard.vue";
 import Sidebar from "../components/Sidebar.vue";
 import CreatePost from "../components/CreatePost.vue";
-import MyBlogs from "../components/MyBlogs.vue";
+import MyPosts from "../components/MyPosts.vue";
 import EditPost from "../components/EditPost.vue";
 import DeletePost from "../components/DeletePost.vue";
 import PostShow from "../components/PostShow.vue";
@@ -20,72 +20,101 @@ const routes = [
     path: "/signup",
     name: "Signup",
     component: Signup,
+    meta: { title: "Signup" },
   },
   {
     path: "/login",
     name: "Login",
     component: Login,
+    meta: { title: "Login" },
   },
   {
     path: "/",
     name: "Home",
-    component: Home
+    component: Home,
+    meta: { title: "Home" },
   },
   {
     path: "/about",
     name: "About",
-    component: About
+    component: About,
+    meta: { title: "About" },
   },
   {
     path: "/contact",
     name: "Contact",
-    component: Contact
+    component: Contact,
+    meta: { title: "Contact" },
   },
   {
     path: "/forgot-password",
-    component: ForgotPassword
+    name: "ForgotPassword",
+    component: ForgotPassword,
+    meta: { title: "Forgot Password" },
   },
   {
     path: "/reset-password",
-    component: ResetPassword
+    name: "ResetPassword",
+    component: ResetPassword,
+    meta: { title: "Reset Password" },
   },
   {
     path: "/update-password",
-    component: UpdatePassword
+    name: "UpdatePassword",
+    component: UpdatePassword,
+    meta: { title: "Update Password" },
   },
   {
     path: "/dashboard",
-    component: Dashboard
+    name: "Dashboard",
+    component: Dashboard,
+    meta: { title: "Dashboard" },
   },
   {
     path: "/sidebar",
-    component: Sidebar
+    name: "Sidebar",
+    component: Sidebar,
+    meta: { title: "Sidebar" },
   },
   {
     path: "/create-post",
-    component: CreatePost
+    name: "CreatePost",
+    component: CreatePost,
+    meta: { title: "Create Post" },
   },
   {
-    path: "/my-blogs",
-    component: MyBlogs
+    path: "/myPosts",
+    name: "MyPosts",
+    component: MyPosts,
+    meta: { title: "My Posts" },
   },
   {
-    path: "/post-show",
-    component: PostShow
+    path: "/post/:id",
+    name: "PostShow",
+    component: PostShow,
+    meta: { title: "Post" },
   },
   {
-    path: "/edit-post",
-    component: EditPost
+    path: "/edit-post/:id",
+    name: "EditPost",
+    component: EditPost,
+    meta: { title: "Edit Post" },
   },
   {
-    path: "/delete-post",
-    component: DeletePost
+    path: "/delete-post/:id",
+    name: "DeletePost",
+    component: DeletePost,
+    meta: { title: "Delete Post" },
   }
 ];
 
 const router = createRouter({
   history: createWebHistory(),
   routes,
+});
+
+router.afterEach((to) => {
+  document.title = to.meta.title || "workable";
 });
 
 export default router;

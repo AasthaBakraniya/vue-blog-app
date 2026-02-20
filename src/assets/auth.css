@@ -30,11 +30,11 @@
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 14px;
-  border: 1px solid #dcdcdc;
+  border: 1px solid #2f3e46 !important;
 }
 
 .form-control::placeholder {
-  color: #a0a0a0;
+  color: #2f3e46;
   font-size: 15px;
 }
 
@@ -61,6 +61,13 @@
   color: #f5f5f0;
   box-shadow: 0 6px 16px rgba(47, 62, 70, 0.4);
   transform: translateY(-2px);
+}
+
+.signup-btn:disabled,
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 p {
@@ -100,6 +107,7 @@ i {
 }
 
 @media (max-width: 576px) {
+
   .signup-card h3,
   .login-card h3 {
     font-size: 24px;
@@ -117,4 +125,13 @@ i {
 
 .forgot-password-link:hover {
   color: #000;
+}
+
+.update-password-card {
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  margin-top: 80px;
 }

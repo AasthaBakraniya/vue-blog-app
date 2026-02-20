@@ -9,35 +9,20 @@
             <form @submit.prevent="handleSubmit" novalidate class="mt-5">
               <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  :class="['form-control', errors.email && 'is-invalid']"
-                  v-model="form.email"
-                  placeholder="Enter Your Email"
-                />
-                <small
-                  v-if="errors.email"
-                  class="text-danger text-center d-block mt-2"
-                >
+                <input id="email" type="email" :class="['form-control', errors.email && 'is-invalid']"
+                  v-model="form.email" placeholder="Enter Your Email" />
+                <small v-if="errors.email" class="text-danger text-center d-block mt-2">
                   {{ errors.email }}
                 </small>
               </div>
 
               <div class="mb-3 position-relative">
                 <label for="password" class="form-label">Password</label>
-                <input
-                  :type="showPassword ? 'text' : 'password'"
-                  id="password"
-                  :class="['form-control', errors.password && 'is-invalid']"
-                  v-model="form.password"
-                  placeholder="Enter Your Password"
-                />
+                <input :type="showPassword ? 'text' : 'password'" id="password"
+                  :class="['form-control', errors.password && 'is-invalid']" v-model="form.password"
+                  placeholder="Enter Your Password" />
 
-                <span
-                  class="password-toggle"
-                  @click="showPassword = !showPassword"
-                >
+                <span class="password-toggle" @click="showPassword = !showPassword">
                   <template v-if="showPassword">
                     <i class="bi bi-eye-fill"></i>
                   </template>
@@ -47,20 +32,18 @@
                 </span>
 
                 <router-link to="/forgot-password" class="forgot-password-link">
-                  Forgot Password?  
+                  Forgot Password?
                 </router-link>
 
-                <small
-                  v-if="errors.password"
-                  class="text-danger text-center d-block mt-2"
-                >
+                <small v-if="errors.password" class="text-danger text-center d-block mt-2">
                   {{ errors.password }}
                 </small>
               </div>
 
-              <button type="submit" class="btn login-btn w-100 mt-3">
-                Login
+              <button type="submit" class="login-btn w-100 mt-3" :disabled="loading">
+                {{ loading ? "Logging in..." : "Login" }}
               </button>
+
 
               <p class="mt-3 text-center">
                 Do not have an account?
@@ -87,6 +70,8 @@ import { reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import axios from "axios";
 
+const loading = ref(false);
+
 const router = useRouter();
 
 const form = reactive({
@@ -104,6 +89,8 @@ const success = ref(false);
 const showPassword = ref(false);
 
 function handleSubmit() {
+  if (loading.value) return;
+
   error.value = "";
   success.value = false;
 
@@ -116,23 +103,17 @@ function handleSubmit() {
   if (!form.email.trim()) {
     errors.email = "Email is required";
     hasError = true;
-  } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-    errors.email = "Enter a valid email";
-    hasError = true;
   }
 
   if (!form.password) {
     errors.password = "Password is required";
     hasError = true;
-  } else if (form.password.length < 8) {
-    errors.password = "Password must be at least 8 characters";
-    hasError = true;
   }
 
-  if (hasError) {
-    error.value = "Login error. Please fix the errors below.";
-    return;
-  }
+  if (hasError) return;
+
+  // 🔥 ONLY HERE
+  loading.value = true;
 
   axios
     .post(`${import.meta.env.VITE_API_URL}/login`, {
@@ -140,27 +121,18 @@ function handleSubmit() {
       password: form.password,
     })
     .then((response) => {
-      success.value = true;
-
-      form.email = "";
-      form.password = "";
-
-      setTimeout(() => {
-        router.push("/");
-      }, 1000);
-
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("user", JSON.stringify(response.data.user));
+      router.push("/");
     })
-
-    .catch((err) => {
-      if (err.response && err.response.data.message) {
-        error.value = err.response.data.message;
-      } else {
-        error.value = "Something went wrong. Please try again.";
-      }
+    .catch(() => {
+      error.value = "Invalid credentials";
+    })
+    .finally(() => {
+      loading.value = false;
     });
 }
+
 </script>
 
 <style src="@/assets/auth.css"></style>

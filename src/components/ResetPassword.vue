@@ -14,6 +14,7 @@
                   v-model="password"
                   class="form-control"
                   placeholder="Enter new password"
+                  :disabled="loading"
                 />
               </div>
 
@@ -24,11 +25,16 @@
                   v-model="password_confirmation"
                   class="form-control"
                   placeholder="Confirm new password"
+                  :disabled="loading"
                 />
               </div>
 
-              <button class="btn login-btn w-100">
-                Reset Password
+              <button
+                class="btn login-btn w-100"
+                type="submit"
+                :disabled="loading"
+              >
+                {{ loading ? "Resetting..." : "Reset Password" }}
               </button>
 
               <p v-if="message" class="text-success text-center mt-3">
@@ -58,8 +64,12 @@ const password = ref("");
 const password_confirmation = ref("");
 const message = ref("");
 const error = ref("");
+const loading = ref(false);
 
 async function submit() {
+  if (loading.value) return;
+
+  loading.value = true;
   message.value = "";
   error.value = "";
 
@@ -81,6 +91,8 @@ async function submit() {
     }, 1500);
   } catch (err) {
     error.value = err.response?.data?.message || "Invalid or expired link";
+  } finally {
+    loading.value = false;
   }
 }
 </script>

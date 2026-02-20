@@ -14,11 +14,16 @@
                   v-model="email"
                   class="form-control"
                   placeholder="Enter your registered email"
+                  :disabled="loading"
                 />
               </div>
 
-              <button class="btn login-btn w-100">
-                Send Reset Link
+              <button
+                class="btn login-btn w-100"
+                type="submit"
+                :disabled="loading"
+              >
+                {{ loading ? "Sending..." : "Send Reset Link" }}
               </button>
 
               <p v-if="message" class="text-success text-center mt-3">
@@ -40,6 +45,7 @@
   </div>
 </template>
 
+
 <script setup>
 import { ref } from "vue";
 import axios from "axios";
@@ -47,8 +53,12 @@ import axios from "axios";
 const email = ref("");
 const message = ref("");
 const error = ref("");
+const loading = ref(false);
 
 async function submit() {
+  if (loading.value) return;
+
+  loading.value = true;
   message.value = "";
   error.value = "";
 
@@ -62,6 +72,8 @@ async function submit() {
     email.value = "";
   } catch (err) {
     error.value = err.response?.data?.message || "Something went wrong";
+  } finally {
+    loading.value = false;
   }
 }
 </script>

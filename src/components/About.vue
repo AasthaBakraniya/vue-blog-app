@@ -93,9 +93,8 @@
         Discover more about our projects, services, and how we can collaborate
         to create amazing experiences.
       </p>
-      <a href="{{ route('contact') }}" class="btn btn-primary mt-3"
-        >Contact Us</a
-      >
+
+      <RouterLink to="/contact" class="btn btn-primary mt-3">Contact Us</RouterLink>
     </div>
   </section>
   <Footer />
@@ -106,4 +105,4 @@ import Footer from "./Footer.vue";
 import Navbar from "./Navbar.vue";
 </script>
 
-<style src="@/assets/app.css"></style>
+<style src="@/assets/about.css"></style>
